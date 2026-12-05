@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090B0F" />
+  <title>MY CASH WISHLIST — ₱1,500–₱2,000 PESOS CASH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #080A0E;
+      --bg-surface: #10131A;
+      --bg-elevated: #161A24;
+      --bg-glass: rgba(18, 22, 31, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.34);
+      --border-emerald: rgba(16, 185, 129, 0.36);
+
+      --gold-100: #FFF3C4;
+      --gold-300: #F2D272;
+      --gold-500: #D4AF37;
+      --gold-700: #997619;
+
+      --emerald-400: #34D399;
+      --emerald-500: #10B981;
+      --emerald-700: #047857;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.11), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.07), transparent 45%),
+        var(--bg-base);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient & Confetti Canvases */
+    #ambient-canvas,
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #ambient-canvas {
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    #confetti-canvas {
+      z-index: 120;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 80px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin: 12px 0 28px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-700));
+      display: grid;
+      place-items: center;
+      color: #090B0F;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(212, 175, 55, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold-300);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-emerald);
+      color: var(--emerald-400);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--transition-smooth);
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .icon-btn.active {
+      color: var(--gold-300);
+      border-color: var(--border-gold);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .btn-label-desktop {
+        display: inline;
+      }
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: viewFadeIn 0.35s var(--transition-smooth);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 36px 24px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(22, 26, 36, 0.94), rgba(11, 13, 18, 0.98));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 243, 196, 0.1);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        padding: 48px 48px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.9fr;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-300);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+      box-shadow: 0 0 8px var(--emerald-400);
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .reward-headline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      background: linear-gradient(135deg, var(--gold-100) 0%, var(--gold-300) 48%, var(--gold-500) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-desc {
+      margin: 0 0 26px;
+      max-width: 54ch;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 28px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: #090B0F;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s var(--transition-smooth), box-shadow 0.2s var(--transition-smooth);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Progress Bar Block */
+    .progress-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 10, 14, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .progress-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: var(--emerald-400);
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald-500), var(--gold-300));
+      transition: width 0.6s var(--transition-smooth);
+    }
+
+    /* Golden Cash Emblem Visual */
+    .cash-emblem-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .cash-emblem-card {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16), rgba(11, 14, 20, 0.95) 70%);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .peso-medallion {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-100), var(--gold-500) 55%, var(--gold-700));
+      display: grid;
+      place-items: center;
+      color: #090B0F;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 64px;
+      font-weight: 700;
+      box-shadow:
+        0 14px 36px rgba(212, 175, 55, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.75),
+        inset 0 -4px 8px rgba(102, 74, 12, 0.65);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .peso-medallion::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(9, 11, 15, 0.32);
+    }
+
+    .emblem-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-100);
+      letter-spacing: 0.02em;
+    }
+
+    .emblem-tag {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--emerald-400);
+      text-transform: uppercase;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    @media (min-width: 620px) {
+      .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .games-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.22s var(--transition-smooth), border-color 0.22s var(--transition-smooth), background 0.22s;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      background: var(--bg-elevated);
+    }
+
+    .game-card.completed {
+      border-color: var(--border-emerald);
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .game-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-300);
+    }
+
+    .game-card.completed .game-icon {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--border-emerald);
+      color: var(--emerald-400);
+    }
+
+    .game-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .game-card.completed .game-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--border-emerald);
+      color: var(--emerald-400);
+    }
+
+    .game-card-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .game-card-desc {
+      margin: 0 0 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .game-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-300);
+    }
+
+    /* Achievements */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      opacity: 0.6;
+      transition: all 0.25s ease;
+    }
+
+    .achievement-item.unlocked {
+      opacity: 1;
+      border-color: var(--border-emerald);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--bg-surface));
+    }
+
+    .achievement-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .achievement-item.unlocked .achievement-icon {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--border-gold);
+      color: var(--gold-300);
+    }
+
+    .achievement-meta h4 {
+      margin: 0 0 3px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .achievement-meta p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Game Stage View */
+    .stage-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stage-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .stage-shell {
+        padding: 32px;
+      }
+    }
+
+    .stage-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 24px;
+    }
+
+    .stage-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 6px;
+    }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.6vw, 2rem);
+      font-weight: 800;
+    }
+
+    .stage-instruction {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .game-arena {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    /* Specific Game Styles */
+    /* A. Scratch Card */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 230px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--border-gold);
+      box-shadow: var(--shadow-gold);
+      user-select: none;
+    }
+
+    .scratch-underlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #19222C, #0B0E14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .scratch-underlay-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--emerald-400);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .scratch-underlay-prize {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--gold-100);
+      line-height: 1.15;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .scratch-status {
+      margin-top: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* B. Lucky Cash Wheel */
+    .wheel-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: min(84vw, 360px);
+      height: min(84vw, 360px);
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold-100);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+    }
+
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.25), 0 18px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    /* C. Cash Mystery Box */
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    @media (max-width: 520px) {
+      .mystery-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+      }
+    }
+
+    .mystery-box {
+      position: relative;
+      padding: 26px 14px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #1B202C, #0E1118);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      min-height: 180px;
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: transform 0.25s var(--transition-smooth), border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .mystery-box:hover:not(:disabled) {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .mystery-box.shaking {
+      animation: boxShake 0.48s ease-in-out;
+    }
+
+    @keyframes boxShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.04); }
+      40% { transform: rotate(5deg) scale(1.06); }
+      60% { transform: rotate(-4deg) scale(1.04); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
+    .mystery-box.opened {
+      border-color: var(--emerald-500);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.14), #0E1118);
+      cursor: default;
+    }
+
+    .mystery-lid {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-700));
+      display: grid;
+      place-items: center;
+      color: #090B0F;
+      font-weight: 800;
+      font-size: 24px;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .mystery-prize-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-100);
+      text-align: center;
+    }
+
+    /* D. Cash Catcher */
+    .catcher-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 460px;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(8, 10, 14, 0.75);
+      border: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+    }
+
+    #catcher-canvas {
+      width: 100%;
+      max-width: 460px;
+      height: 360px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #0D1119, #080A0E);
+      border: 1px solid var(--border-gold);
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    /* E. Tap-to-Unlock */
+    .tap-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .tap-meter-wrap {
+      width: 100%;
+    }
+
+    .tap-meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+      color: var(--gold-300);
+    }
+
+    .tap-vault-btn {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 243, 196, 0.45);
+      background: radial-gradient(circle at 35% 30%, var(--gold-100), var(--gold-500) 58%, var(--gold-700));
+      color: #090B0F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow:
+        0 18px 44px rgba(212, 175, 55, 0.35),
+        inset 0 3px 8px rgba(255, 255, 255, 0.75);
+      transition: transform 0.08s ease;
+    }
+
+    .tap-vault-btn:active,
+    .tap-vault-btn.pressed {
+      transform: scale(0.93);
+    }
+
+    .tap-vault-symbol {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tap-vault-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* F. Cash Puzzle */
+    .puzzle-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 330px;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .puzzle-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 1 / 1;
+      padding: 10px;
+      border-radius: 18px;
+      background: #080A0E;
+      border: 1px solid var(--border-gold);
+    }
+
+    .puzzle-tile {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: linear-gradient(145deg, #1E2433, #11151E);
+      color: var(--gold-100);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .puzzle-tile.correct {
+      border-color: var(--border-emerald);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), #11151E);
+    }
+
+    .puzzle-tile:active {
+      transform: scale(0.95);
+    }
+
+    .puzzle-tile-main {
+      font-size: 1.05rem;
+      color: var(--gold-300);
+    }
+
+    .puzzle-tile-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .puzzle-tile.empty {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.09);
+      cursor: default;
+    }
+
+    /* Reward Reveal Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeOverlay 0.25s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      background: linear-gradient(155deg, #181D28, #0C0E14);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), var(--shadow-gold);
+      text-align: center;
+      animation: popScale 0.34s var(--transition-smooth);
+    }
+
+    @keyframes popScale {
+      from { opacity: 0; transform: scale(0.9) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-100), var(--gold-500));
+      color: #090B0F;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 44px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.35);
+    }
+
+    .modal-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald-400);
+      margin-bottom: 8px;
+    }
+
+    .modal-reward-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      background: linear-gradient(135deg, var(--gold-100), var(--gold-300));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-desc {
+      margin: 0 0 24px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      z-index: 130;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      max-width: 380px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(16, 20, 29, 0.95);
+      border: 1px solid var(--border-emerald);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideToast 0.3s var(--transition-smooth);
+    }
+
+    @keyframes slideToast {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-300);
+      flex-shrink: 0;
+    }
+
+    .toast-body strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--gold-100);
+    }
+
+    .toast-body span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #ambient-canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Return to homepage">
+        <div class="brand-mark">₱</div>
+        <div class="brand-text">
+          <span class="brand-title">MY CASH WISHLIST</span>
+          <span class="brand-sub">₱1,500–₱2,000 PESOS CASH</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="pill-stat" id="header-progress-pill" aria-live="polite">0 / 6 UNLOCKED</div>
+        <button class="icon-btn active" id="sound-toggle-btn" type="button" aria-label="Toggle sound effects" title="Toggle Sound">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="btn-label-desktop" id="sound-label">Sound On</span>
+        </button>
+        <button class="icon-btn" id="reset-open-btn" type="button" aria-label="Reset progress" title="Reset Progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span class="btn-label-desktop">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="home-view" class="view active">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-dot"></span>
+              <span>Single Wishlist Goal</span>
+            </div>
+            <h1 class="hero-title">MY CASH WISHLIST</h1>
+            <p class="reward-headline">₱1,500–₱2,000 PESOS CASH</p>
+            <p class="hero-desc">
+              Every interactive challenge, reveal, and achievement on this platform leads to one unified reward goal:
+              <strong>₱1,500–₱2,000 PESOS CASH</strong>. Complete all six experiences to unlock your full wishlist celebration.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn-primary" id="start-playing-btn" type="button">
+                <span>START PLAYING</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+              <a href="#games-section" class="btn-secondary" id="browse-games-btn" style="text-decoration:none;">
+                Browse Mini-Games
+              </a>
+            </div>
+
+            <div class="progress-card">
+              <div class="progress-header">
+                <span class="progress-label">Wishlist Goal Progress — ₱1,500–₱2,000 PESOS CASH</span>
+                <span class="progress-value" id="hero-progress-pct">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="hero-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cash-emblem-stage">
+            <div class="cash-emblem-card">
+              <div class="peso-medallion">₱</div>
+              <div class="emblem-amount">₱1,500–₱2,000</div>
+              <div class="emblem-tag">PESOS CASH GOAL</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini-Games Grid -->
+      <section id="games-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Interactive Cash Reveal Games</h2>
+            <p class="section-subtitle">Play all six interactive experiences to reveal ₱1,500–₱2,000 PESOS CASH.</p>
+          </div>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+      </section>
+
+      <!-- Achievements Section -->
+      <section id="achievements-section">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Wishlist Achievements</h2>
+            <p class="section-subtitle">Every unlocked milestone celebrates ₱1,500–₱2,000 PESOS CASH.</p>
+          </div>
+        </div>
+
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </section>
+    </main>
+
+    <!-- GAME STAGE VIEW -->
+    <main id="stage-view" class="view">
+      <div class="stage-nav">
+        <button class="btn-secondary" id="back-home-btn" type="button" style="min-height:44px; padding:0 16px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Wishlist</span>
+        </button>
+
+        <button class="btn-secondary" id="next-game-btn" type="button" style="min-height:44px; padding:0 16px;">
+          <span>Next Game</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <section class="stage-shell">
+        <div class="stage-header">
+          <div class="stage-kicker" id="stage-kicker">MINI-GAME</div>
+          <h2 class="stage-title" id="stage-title">Game Title</h2>
+          <p class="stage-instruction" id="stage-instruction">Instructions</p>
+        </div>
+
+        <div class="game-arena" id="game-arena"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Reward Reveal Modal -->
+  <div class="modal-backdrop" id="reward-modal" role="dialog" aria-modal="true" aria-labelledby="modal-reward-title">
+    <div class="modal-card">
+      <div class="modal-emblem">₱</div>
+      <div class="modal-kicker" id="modal-kicker">WISHLIST REWARD UNLOCKED</div>
+      <h3 class="modal-reward-title" id="modal-reward-title">₱1,500–₱2,000 PESOS CASH</h3>
+      <p class="modal-desc" id="modal-reward-desc">
+        Congratulations! You revealed your wishlist reward: ₱1,500–₱2,000 PESOS CASH.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="modal-next-btn" type="button">Continue to Next Game</button>
+        <button class="btn-secondary" id="modal-replay-btn" type="button" style="min-height:46px;">Play Again</button>
+        <button class="btn-secondary" id="modal-home-btn" type="button" style="min-height:46px;">Return to Homepage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <div class="modal-kicker" style="color: var(--gold-300);">CONFIRM RESET</div>
+      <h3 class="modal-reward-title" id="reset-modal-title" style="font-size:1.85rem;">Reset Wishlist Progress?</h3>
+      <p class="modal-desc">
+        This will clear your saved mini-game completions and achievements for ₱1,500–₱2,000 PESOS CASH. You can replay all games anytime.
+      </p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="confirm-reset-btn" type="button">Yes, Reset Progress</button>
+        <button class="btn-secondary" id="cancel-reset-btn" type="button" style="min-height:46px;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const REWARD_TEXT = '₱1,500–₱2,000 PESOS CASH';
+      const STORAGE_KEY = 'cash_wishlist_progress_v1';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------------- DATA DEFINITIONS ---------------- */
+      const GAMES = [
+        {
+          id: 'scratch',
+          kicker: 'GAME A • SCRATCH-TO-REVEAL',
+          title: 'Scratch-to-Reveal',
+          desc: 'Scratch away the metallic gold foil to uncover ₱1,500–₱2,000 PESOS CASH.',
+          instruction: 'Use your finger or mouse to scratch at least 65% of the golden card.',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l4-4 3 3 4-5"/></svg>`
+        },
+        {
+          id: 'wheel',
+          kicker: 'GAME B • LUCKY CASH WHEEL',
+          title: 'Lucky Cash Wheel',
+          desc: 'Spin the luxury golden wheel—every winning slice awards ₱1,500–₱2,000 PESOS CASH.',
+          instruction: 'Tap SPIN WHEEL and watch the golden pointer land on ₱1,500–₱2,000 PESOS CASH.',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 3.8"/><circle cx="12" cy="12" r="2"/></svg>`
+        },
+        {
+          id: 'mystery',
+          kicker: 'GAME C • CASH MYSTERY BOX',
+          title: 'Cash Mystery Box',
+          desc: 'Choose a sealed luxury vault box to reveal ₱1,500–₱2,000 PESOS CASH inside.',
+          instruction: 'Select any one of the three golden mystery boxes below to unseal it.',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-4-9 4 9 4 9-4z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/></svg>`
+        },
+        {
+          id: 'catcher',
+          kicker: 'GAME D • CASH CATCHER',
+          title: 'Cash Catcher',
+          desc: 'Catch falling golden Peso emblems as speed climbs to claim ₱1,500–₱2,000 PESOS CASH.',
+          instruction: 'Move the golden tray by dragging, moving your mouse, or using Left/Right arrows. Catch 15 golden Peso emblems!',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 17h14l-1.5 4h-11z"/></svg>`
+        },
+        {
+          id: 'tap',
+          kicker: 'GAME E • TAP-TO-UNLOCK',
+          title: 'Tap-to-Unlock',
+          desc: 'Charge the golden vault meter with rapid taps to release ₱1,500–₱2,000 PESOS CASH.',
+          instruction: 'Tap the golden Peso vault button repeatedly until the meter reaches 100%.',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><circle cx="12" cy="12" r="5"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/></svg>`
+        },
+        {
+          id: 'puzzle',
+          kicker: 'GAME F • CASH PUZZLE',
+          title: 'Cash Puzzle',
+          desc: 'Slide the vault tiles into order (1–8) to unlock ₱1,500–₱2,000 PESOS CASH.',
+          instruction: 'Tap any tile next to the empty space to slide it into numerical order (1 to 8).',
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M15 17h6"/></svg>`
+        }
+      ];
+
+      const ACHIEVEMENTS = [
+        {
+          id: 'ach_first',
+          title: 'First Cash Reveal',
+          desc: 'Complete your first mini-game toward ₱1,500–₱2,000 PESOS CASH.',
+          check: (s) => s.completed.length >= 1
+        },
+        {
+          id: 'ach_scratch',
+          title: 'Golden Foil Master',
+          desc: 'Uncover ₱1,500–₱2,000 PESOS CASH in Scratch-to-Reveal.',
+          check: (s) => s.completed.includes('scratch')
+        },
+        {
+          id: 'ach_wheel',
+          title: 'Wheel of Fortune',
+          desc: 'Land on ₱1,500–₱2,000 PESOS CASH on the Lucky Cash Wheel.',
+          check: (s) => s.completed.includes('wheel')
+        },
+        {
+          id: 'ach_half',
+          title: 'Halfway to the Vault',
+          desc: 'Complete 3 experiences celebrating ₱1,500–₱2,000 PESOS CASH.',
+          check: (s) => s.completed.length >= 3
+        },
+        {
+          id: 'ach_catcher',
+          title: 'Peso Reflexes',
+          desc: 'Catch falling golden Peso emblems for ₱1,500–₱2,000 PESOS CASH.',
+          check: (s) => s.completed.includes('catcher')
+        },
+        {
+          id: 'ach_all',
+          title: 'Ultimate Wishlist Champion',
+          desc: 'Complete all 6 mini-games to fully unlock ₱1,500–₱2,000 PESOS CASH.',
+          check: (s) => s.completed.length === GAMES.length
+        }
+      ];
+
+      /* ---------------- STATE & PERSISTENCE ---------------- */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+              achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
+              soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true
+            };
+          }
+        } catch (e) {
+          // Fallback gracefully if storage is restricted
+        }
+        return { completed: [], achievements: [], soundEnabled: true };
+      }
+
+      let state = loadState();
+      let activeGameId = null;
+      let activeCleanup = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore quota errors
+        }
+      }
+
+      /* ---------------- AUDIO ENGINE (Web Audio API) ---------------- */
+      const AudioEngine = (() => {
+        let ctx = null;
+        let lastScratchTime = 0;
+
+        function getCtx() {
+          if (!state.soundEnabled) return null;
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          return ctx;
+        }
+
+        function playTone(freq, duration = 0.09, type = 'sine', gainPeak = 0.12, delay = 0) {
+          const c = getCtx();
+          if (!c) return;
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        return {
+          click() {
+            playTone(580, 0.06, 'triangle', 0.08);
+          },
+          tick() {
+            playTone(880, 0.035, 'square', 0.045);
+          },
+          scratch() {
+            const c = getCtx();
+            if (!c) return;
+            const nowMs = performance.now();
+            if (nowMs - lastScratchTime < 65) return;
+            lastScratchTime = nowMs;
+
+            const bufferSize = c.sampleRate * 0.045;
+            const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * 0.35;
+            }
+            const noise = c.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = c.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1800;
+
+            const gain = c.createGain();
+            gain.gain.setValueAtTime(0.08, c.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.045);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(c.destination);
+            noise.start();
+          },
+          coin(pitchShift = 0) {
+            playTone(987.77 + pitchShift, 0.09, 'sine', 0.11, 0);
+            playTone(1318.51 + pitchShift, 0.18, 'sine', 0.12, 0.06);
+          },
+          tapProgress(ratio) {
+            const base = 360 + ratio * 480;
+            playTone(base, 0.08, 'triangle', 0.11);
+          },
+          puzzleSlide() {
+            playTone(420, 0.06, 'sine', 0.09);
+            playTone(540, 0.06, 'sine', 0.06, 0.03);
+          },
+          boxOpen() {
+            playTone(392, 0.12, 'triangle', 0.12, 0);
+            playTone(523.25, 0.14, 'triangle', 0.12, 0.09);
+            playTone(659.25, 0.25, 'sine', 0.14, 0.18);
+          },
+          fanfare() {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+            notes.forEach((n, idx) => {
+              playTone(n, 0.38, idx % 2 === 0 ? 'triangle' : 'sine', 0.11, idx * 0.075);
+            });
+          }
+        };
+      })();
+
+      /* ---------------- PARTICLE & CONFETTI SYSTEM ---------------- */
+      const Confetti = (() => {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let rafId = null;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function loop() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.24;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= 0.012;
+
+            if (p.life <= 0 || p.y > window.innerHeight + 30) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+            ctx.restore();
+          }
+
+          if (particles.length > 0) {
+            rafId = requestAnimationFrame(loop);
+          } else {
+            rafId = null;
+          }
+        }
+
+        return {
+          burst(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 65) {
+            if (prefersReducedMotion) return;
+            const palette = ['#F2D272', '#D4AF37', '#FFF3C4', '#10B981', '#34D399'];
+            for (let i = 0; i < count; i++) {
+              const angle = Math.random() * Math.PI * 2;
+              const speed = 3 + Math.random() * 9;
+              particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 4,
+                size: 6 + Math.random() * 7,
+                rot: Math.random() * Math.PI,
+                vRot: (Math.random() - 0.5) * 0.25,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                life: 1
+              });
+            }
+            if (!rafId) loop();
+          }
+        };
+      })();
+
+      /* ---------------- AMBIENT BACKGROUND STARS ---------------- */
+      (() => {
+        if (prefersReducedMotion) return;
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+
+        function init() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          const count = Math.min(36, Math.floor(window.innerWidth / 34));
+          dots = Array.from({ length: count }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 0.8 + Math.random() * 1.8,
+            vy: -0.15 - Math.random() * 0.25,
+            alpha: 0.15 + Math.random() * 0.45,
+            gold: Math.random() > 0.35
+          }));
+        }
+
+        function tick() {
+          if (!document.hidden) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const d of dots) {
+              d.y += d.vy;
+              if (d.y < -10) {
+                d.y = canvas.height + 10;
+                d.x = Math.random() * canvas.width;
+              }
+              ctx.beginPath();
+              ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+              ctx.fillStyle = d.gold
+                ? `rgba(212, 175, 55, ${d.alpha})`
+                : `rgba(16, 185, 129, ${d.alpha})`;
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        tick();
+      })();
+
+      /* ---------------- UI REFERENCES & RENDERING ---------------- */
+      const homeView = document.getElementById('home-view');
+      const stageView = document.getElementById('stage-view');
+      const gamesGrid = document.getElementById('games-grid');
+      const achievementsGrid = document.getElementById('achievements-grid');
+      const headerPill = document.getElementById('header-progress-pill');
+      const heroPct = document.getElementById('hero-progress-pct');
+      const heroFill = document.getElementById('hero-progress-fill');
+      const gameArena = document.getElementById('game-arena');
+      const rewardModal = document.getElementById('reward-modal');
+      const resetModal = document.getElementById('reset-modal');
+      const toastStack = document.getElementById('toast-stack');
+
+      function showToast(title, subtitle) {
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `
+          <div class="toast-dot"></div>
+          <div class="toast-body">
+            <strong>${title}</strong>
+            <span>${subtitle}</span>
+          </div>
+        `;
+        toastStack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3400);
+      }
+
+      function updateSoundButton() {
+        const btn = document.getElementById('sound-toggle-btn');
+        const iconOn = document.getElementById('sound-icon-on');
+        const iconOff = document.getElementById('sound-icon-off');
+        const label = document.getElementById('sound-label');
+        btn.classList.toggle('active', state.soundEnabled);
+        iconOn.style.display = state.soundEnabled ? 'block' : 'none';
+        iconOff.style.display = state.soundEnabled ? 'none' : 'block';
+        label.textContent = state.soundEnabled ? 'Sound On' : 'Muted';
+      }
+
+      function renderHome() {
+        const count = state.completed.length;
+        const pct = Math.round((count / GAMES.length) * 100);
+        headerPill.textContent = `${count} / ${GAMES.length} UNLOCKED`;
+        heroPct.textContent = `${pct}% (${count}/${GAMES.length})`;
+        heroFill.style.width = `${pct}%`;
+
+        gamesGrid.innerHTML = '';
+        GAMES.forEach((g) => {
+          const done = state.completed.includes(g.id);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `game-card ${done ? 'completed' : ''}`;
+          card.innerHTML = `
+            <div>
+              <div class="game-card-top">
+                <div class="game-icon">${g.icon}</div>
+                <span class="game-badge">${done ? 'UNLOCKED' : 'PLAY'}</span>
+              </div>
+              <h3 class="game-card-title">${g.title}</h3>
+              <p class="game-card-desc">${g.desc}</p>
+            </div>
+            <div class="game-card-footer">
+              <span>${REWARD_TEXT}</span>
+              <span>${done ? 'Replay →' : 'Start →'}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            AudioEngine.click();
+            openGame(g.id);
+          });
+          gamesGrid.appendChild(card);
+        });
+
+        achievementsGrid.innerHTML = '';
+        ACHIEVEMENTS.forEach((a) => {
+          const unlocked = state.achievements.includes(a.id);
+          const item = document.createElement('div');
+          item.className = `achievement-item ${unlocked ? 'unlocked' : ''}`;
+          item.innerHTML = `
+            <div class="achievement-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                ${unlocked
+                  ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'
+                  : '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'}
+              </svg>
+            </div>
+            <div class="achievement-meta">
+              <h4>${a.title}</h4>
+              <p>${a.desc}</p>
+            </div>
+          `;
+          achievementsGrid.appendChild(item);
+        });
+      }
+
+      function completeGame(gameId, customDesc) {
+        let newlyCompleted = false;
+        if (!state.completed.includes(gameId)) {
+          state.completed.push(gameId);
+          newlyCompleted = true;
+        }
+
+        const newlyUnlockedAch = [];
+        ACHIEVEMENTS.forEach((a) => {
+          if (!state.achievements.includes(a.id) && a.check(state)) {
+            state.achievements.push(a.id);
+            newlyUnlockedAch.push(a);
+          }
+        });
+
+        saveState();
+        renderHome();
+
+        AudioEngine.fanfare();
+        Confetti.burst(window.innerWidth / 2, window.innerHeight * 0.4, 80);
+
+        newlyUnlockedAch.forEach((a, idx) => {
+          setTimeout(() => {
+            showToast(`Achievement Unlocked: ${a.title}`, `Reward Goal: ${REWARD_TEXT}`);
+          }, idx * 450);
+        });
+
+        const allDone = state.completed.length === GAMES.length;
+        document.getElementById('modal-kicker').textContent = allDone
+          ? 'ALL WISHLIST CHALLENGES COMPLETE!'
+          : newlyCompleted
+            ? 'WISHLIST REWARD UNLOCKED'
+            : 'REWARD REVEALED AGAIN';
+
+        document.getElementById('modal-reward-title').textContent = REWARD_TEXT;
+        document.getElementById('modal-reward-desc').textContent =
+          customDesc || `You unlocked your wishlist reward: ${REWARD_TEXT}.`;
+
+        rewardModal.classList.add('open');
+      }
+
+      function cleanupCurrentGame() {
+        if (typeof activeCleanup === 'function') {
+          activeCleanup();
+          activeCleanup = null;
+        }
+        gameArena.innerHTML = '';
+      }
+
+      function goHome() {
+        cleanupCurrentGame();
+        activeGameId = null;
+        rewardModal.classList.remove('open');
+        stageView.classList.remove('active');
+        homeView.classList.add('active');
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+
+      function openGame(gameId) {
+        const game = GAMES.find((g) => g.id === gameId) || GAMES[0];
+        cleanupCurrentGame();
+        activeGameId = game.id;
+
+        homeView.classList.remove('active');
+        stageView.classList.add('active');
+        rewardModal.classList.remove('open');
+
+        document.getElementById('stage-kicker').textContent = game.kicker;
+        document.getElementById('stage-title').textContent = game.title;
+        document.getElementById('stage-instruction').textContent = game.instruction;
+
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+        const builders = {
+          scratch: mountScratchGame,
+          wheel: mountWheelGame,
+          mystery: mountMysteryGame,
+          catcher: mountCatcherGame,
+          tap: mountTapGame,
+          puzzle: mountPuzzleGame
+        };
+        activeCleanup = builders[game.id]();
+      }
+
+      function getNextGameId() {
+        const uncompleted = GAMES.find((g) => !state.completed.includes(g.id) && g.id !== activeGameId);
+        if (uncompleted) return uncompleted.id;
+        const idx = GAMES.findIndex((g) => g.id === activeGameId);
+        return GAMES[(idx + 1) % GAMES.length].id;
+      }
+
+      /* ---------------- GAME A: SCRATCH-TO-REVEAL ---------------- */
+      function mountScratchGame() {
+        gameArena.innerHTML = `
+          <div class="scratch-wrapper">
+            <div class="scratch-underlay">
+              <span class="scratch-underlay-label">WISHLIST REWARD</span>
+              <div class="scratch-underlay-prize">${REWARD_TEXT}</div>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+          <div class="scratch-status" id="scratch-pct">Scratched: 0%</div>
+          <button class="btn-secondary" id="scratch-reset" type="button" style="margin-top:16px; min-height:44px;">New Scratch Card</button>
+        `;
+
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const pctLabel = document.getElementById('scratch-pct');
+        let isDrawing = false;
+        let completed = false;
+        let lastPoint = null;
+        let strokeCount = 0;
+
+        function initFoil() {
+          const rect = canvas.getBoundingClientRect();
+          canvas.width = rect.width || 400;
+          canvas.height = rect.height || 230;
+          canvas.style.opacity = '1';
+          completed = false;
+          strokeCount = 0;
+          pctLabel.textContent = 'Scratched: 0%';
+
+          ctx.globalCompositeOperation = 'source-over';
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          grad.addColorStop(0, '#A8841F');
+          grad.addColorStop(0.5, '#F2D272');
+          grad.addColorStop(1, '#997619');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Metallic shimmer diagonal stripes
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+          for (let x = -canvas.height; x < canvas.width + canvas.height; x += 26) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + 10, 0);
+            ctx.lineTo(x - canvas.height + 10, canvas.height);
+            ctx.lineTo(x - canvas.height, canvas.height);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#090B0F';
+          ctx.font = '800 17px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('SCRATCH TO REVEAL', canvas.width / 2, canvas.height / 2 - 6);
+          ctx.font = '700 12px "JetBrains Mono", monospace';
+          ctx.fillText('₱1,500–₱2,000 PESOS CASH', canvas.width / 2, canvas.height / 2 + 18);
+        }
+
+        function getPos(e) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: ((e.clientX - r.left) / r.width) * canvas.width,
+            y: ((e.clientY - r.top) / r.height) * canvas.height
+          };
+        }
+
+        function scratchAt(pos) {
+          if (completed) return;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 42;
+          ctx.beginPath();
+          if (lastPoint) {
+            ctx.moveTo(lastPoint.x, lastPoint.y);
+            ctx.lineTo(pos.x, pos.y);
+          } else {
+            ctx.arc(pos.x, pos.y, 21, 0, Math.PI * 2);
+          }
+          ctx.stroke();
+          lastPoint = pos;
+          AudioEngine.scratch();
+
+          strokeCount++;
+          if (strokeCount % 6 === 0) checkProgress();
+        }
+
+        function checkProgress() {
+          if (completed) return;
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          const step = 16; // fast sampling every 4th pixel
+          const totalSamples = Math.floor(img.length / step);
+          for (let i = 3; i < img.length; i += step) {
+            if (img[i] < 128) cleared++;
+          }
+          const ratio = Math.min(100, Math.round((cleared / totalSamples) * 100));
+          pctLabel.textContent = `Scratched: ${ratio}%`;
+
+          if (ratio >= 65) {
+            completed = true;
+            canvas.style.opacity = '0';
+            pctLabel.textContent = `Revealed: ${REWARD_TEXT}`;
+            setTimeout(() => {
+              completeGame('scratch', `You scratched away the golden foil and uncovered ${REWARD_TEXT}!`);
+            }, 350);
+          }
+        }
+
+        const onDown = (e) => {
+          isDrawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          lastPoint = null;
+          scratchAt(getPos(e));
+        };
+        const onMove = (e) => {
+          if (!isDrawing) return;
+          scratchAt(getPos(e));
+        };
+        const onUp = () => {
+          if (!isDrawing) return;
+          isDrawing = false;
+          lastPoint = null;
+          checkProgress();
+        };
+
+        canvas.addEventListener('pointerdown', onDown);
+        canvas.addEventListener('pointermove', onMove);
+        canvas.addEventListener('pointerup', onUp);
+        canvas.addEventListener('pointercancel', onUp);
+        document.getElementById('scratch-reset').addEventListener('click', () => {
+          AudioEngine.click();
+          initFoil();
+        });
+
+        initFoil();
+        return () => {
+          canvas.removeEventListener('pointerdown', onDown);
+          canvas.removeEventListener('pointermove', onMove);
+          canvas.removeEventListener('pointerup', onUp);
+          canvas.removeEventListener('pointercancel', onUp);
+        };
+      }
+
+      /* ---------------- GAME B: LUCKY CASH WHEEL ---------------- */
+      function mountWheelGame() {
+        gameArena.innerHTML = `
+          <div class="wheel-stage">
+            <div class="wheel-container">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheel-canvas" width="420" height="420"></canvas>
+            </div>
+            <button class="btn-primary" id="spin-wheel-btn" type="button">SPIN WHEEL</button>
+          </div>
+        `;
+
+        const canvas = document.getElementById('wheel-canvas');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spin-wheel-btn');
+        const slices = 8;
+        const sliceAngle = (Math.PI * 2) / slices;
+        let currentAngle = 0;
+        let spinning = false;
+        let rafId = null;
+
+        function drawWheel(rotation) {
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2;
+          const radius = cx - 10;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = 0; i < slices; i++) {
+            const start = rotation + i * sliceAngle;
+            const end = start + sliceAngle;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.closePath();
+
+            if (i % 2 === 0) {
+              ctx.fillStyle = '#131822';
+            } else if (i % 4 === 1) {
+              ctx.fillStyle = '#0B3B2E';
+            } else {
+              ctx.fillStyle = '#3A2D0C';
+            }
+            ctx.fill();
+
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#D4AF37';
+            ctx.stroke();
+
+            // Every slice displays ₱1,500–₱2,000 PESOS CASH
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + sliceAngle / 2);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#FFF3C4';
+            ctx.font = '700 13px "JetBrains Mono", monospace';
+            ctx.fillText('₱1,500–₱2,000', radius - 18, -2);
+            ctx.fillStyle = '#34D399';
+            ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('PESOS CASH', radius - 18, 12);
+            ctx.restore();
+          }
+
+          // Center Cap
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+          const capGrad = ctx.createLinearGradient(cx - 34, cy - 34, cx + 34, cy + 34);
+          capGrad.addColorStop(0, '#FFF3C4');
+          capGrad.addColorStop(1, '#997619');
+          ctx.fillStyle = capGrad;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#090B0F';
+          ctx.stroke();
+
+          ctx.fillStyle = '#090B0F';
+          ctx.font = '700 28px "Cormorant Garamond", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('₱', cx, cy + 1);
+        }
+
+        drawWheel(currentAngle);
+
+        spinBtn.addEventListener('click', () => {
+          if (spinning) return;
+          spinning = true;
+          spinBtn.disabled = true;
+          spinBtn.textContent = 'SPINNING...';
+          AudioEngine.click();
+
+          const startAngle = currentAngle;
+          const extraTurns = (5 + Math.random() * 3) * Math.PI * 2;
+          const targetAngle = startAngle + extraTurns;
+          const duration = prefersReducedMotion ? 500 : 4200;
+          const startTime = performance.now();
+          let lastSegment = Math.floor(startAngle / sliceAngle);
+
+          function animate(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / duration);
+            // Smooth cubic-out deceleration
+            const eased = 1 - Math.pow(1 - t, 4);
+            currentAngle = startAngle + (targetAngle - startAngle) * eased;
+
+            const seg = Math.floor(currentAngle / sliceAngle);
+            if (seg !== lastSegment) {
+              AudioEngine.tick();
+              lastSegment = seg;
+            }
+
+            drawWheel(currentAngle);
+
+            if (t < 1) {
+              rafId = requestAnimationFrame(animate);
+            } else {
+              spinning = false;
+              spinBtn.disabled = false;
+              spinBtn.textContent = 'SPIN AGAIN';
+              completeGame('wheel', `The Lucky Cash Wheel landed squarely on ${REWARD_TEXT}!`);
+            }
+          }
+
+          rafId = requestAnimationFrame(animate);
+        });
+
+        return () => {
+          if (rafId) cancelAnimationFrame(rafId);
+        };
+      }
+
+      /* ---------------- GAME C: CASH MYSTERY BOX ---------------- */
+      function mountMysteryGame() {
+        gameArena.innerHTML = `
+          <div class="mystery-grid" id="mystery-grid">
+            ${[1, 2, 3].map((n) => `
+              <button type="button" class="mystery-box" data-box="${n}">
+                <div class="mystery-lid">₱</div>
+                <span style="font-weight:700; font-size:0.95rem;">Vault Box #${n}</span>
+                <span class="mystery-prize-text" style="color:var(--text-secondary); font-weight:500;">Tap to Open</span>
+              </button>
+            `).join('')}
+          </div>
+          <button class="btn-secondary" id="mystery-reset-btn" type="button" style="margin-top:22px; min-height:44px; display:none;">Reset Mystery Boxes</button>
+        `;
+
+        const boxes = Array.from(document.querySelectorAll('.mystery-box'));
+        const resetBtn = document.getElementById('mystery-reset-btn');
+        let picked = false;
+
+        boxes.forEach((box) => {
+          box.addEventListener('click', () => {
+            if (picked) return;
+            picked = true;
+            AudioEngine.click();
+            box.classList.add('shaking');
+
+            setTimeout(() => {
+              box.classList.remove('shaking');
+              AudioEngine.boxOpen();
+
+              const rect = box.getBoundingClientRect();
+              Confetti.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+
+              // Reveal all boxes to confirm every single box holds ₱1,500–₱2,000 PESOS CASH
+              boxes.forEach((b) => {
+                b.classList.add('opened');
+                b.disabled = true;
+                b.querySelector('.mystery-lid').textContent = '✓';
+                b.querySelector('.mystery-prize-text').style.color = 'var(--gold-100)';
+                b.querySelector('.mystery-prize-text').textContent = REWARD_TEXT;
+              });
+
+              resetBtn.style.display = 'inline-flex';
+              setTimeout(() => {
+                completeGame('mystery', `You unsealed the mystery vault and revealed ${REWARD_TEXT}!`);
+              }, 550);
+            }, prefersReducedMotion ? 60 : 480);
+          });
+        });
+
+        resetBtn.addEventListener('click', () => {
+          AudioEngine.click();
+          mountMysteryGame();
+        });
+
+        return () => {};
+      }
+
+      /* ---------------- GAME D: CASH CATCHER ---------------- */
+      function mountCatcherGame() {
+        const TARGET_CATCHES = 15;
+        gameArena.innerHTML = `
+          <div class="catcher-hud">
+            <span id="catcher-score" style="color:var(--gold-300);">Caught: 0 / ${TARGET_CATCHES}</span>
+            <span id="catcher-speed" style="color:var(--emerald-400);">Level 1</span>
+          </div>
+          <canvas id="catcher-canvas" width="460" height="360"></canvas>
+          <button class="btn-secondary" id="catcher-restart" type="button" style="margin-top:14px; min-height:44px;">Restart Round</button>
+        `;
+
+        const canvas = document.getElementById('catcher-canvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('catcher-score');
+        const speedEl = document.getElementById('catcher-speed');
+
+        let catches = 0;
+        let finished = false;
+        let rafId = null;
+        let trayX = canvas.width / 2;
+        const trayW = 92;
+        const trayH = 18;
+        let coins = [];
+        let spawnTimer = 0;
+        let keys = { left: false, right: false };
+
+        function spawnCoin() {
+          const level = 1 + Math.floor(catches / 4);
+          coins.push({
+            x: 26 + Math.random() * (canvas.width - 52),
+            y: -20,
+            r: 17,
+            vy: 2.3 + level * 0.55 + Math.random() * 1.1
+          });
+        }
+
+        function setTrayFromClientX(clientX) {
+          const rect = canvas.getBoundingClientRect();
+          const norm = ((clientX - rect.left) / rect.width) * canvas.width;
+          trayX = Math.max(trayW / 2 + 6, Math.min(canvas.width - trayW / 2 - 6, norm));
+        }
+
+        const onPointerMove = (e) => setTrayFromClientX(e.clientX);
+        const onPointerDown = (e) => {
+          canvas.setPointerCapture(e.pointerId);
+          setTrayFromClientX(e.clientX);
+        };
+        const onKeyDown = (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+          if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+        };
+        const onKeyUp = (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+          if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+        };
+
+        canvas.addEventListener('pointermove', onPointerMove);
+        canvas.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('keydown', onKeyDown);
+        window.addEventListener('keyup', onKeyUp);
+
+        function resetRound() {
+          catches = 0;
+          finished = false;
+          coins = [];
+          spawnTimer = 0;
+          scoreEl.textContent = `Caught: 0 / ${TARGET_CATCHES}`;
+          speedEl.textContent = 'Level 1';
+        }
+
+        document.getElementById('catcher-restart').addEventListener('click', () => {
+          AudioEngine.click();
+          resetRound();
+        });
+
+        function loop() {
+          if (!finished) {
+            if (keys.left) trayX = Math.max(trayW / 2 + 6, trayX - 7);
+            if (keys.right) trayX = Math.min(canvas.width - trayW / 2 - 6, trayX + 7);
+
+            spawnTimer++;
+            const spawnInterval = Math.max(22, 46 - catches * 1.4);
+            if (spawnTimer >= spawnInterval) {
+              spawnCoin();
+              spawnTimer = 0;
+            }
+          }
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          // Draw subtle background grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+          ctx.lineWidth = 1;
+          for (let y = 40; y < canvas.height; y += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+            ctx.stroke();
+          }
+
+          // Update & draw coins
+          const trayY = canvas.height - 34;
+          for (let i = coins.length - 1; i >= 0; i--) {
+            const c = coins[i];
+            if (!finished) c.y += c.vy;
+
+            // Draw golden Peso coin
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            const g = ctx.createRadialGradient(c.x - 5, c.y - 5, 2, c.x, c.y, c.r);
+            g.addColorStop(0, '#FFF3C4');
+            g.addColorStop(0.6, '#D4AF37');
+            g.addColorStop(1, '#997619');
+            ctx.fillStyle = g;
+            ctx.fill();
+
+            ctx.fillStyle = '#090B0F';
+            ctx.font = '700 18px "Cormorant Garamond", serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('₱', c.x, c.y + 1);
+
+            // Collision check
+            if (!finished && c.y + c.r >= trayY && c.y - c.r <= trayY + trayH &&
+                c.x >= trayX - trayW / 2 - 10 && c.x <= trayX + trayW / 2 + 10) {
+              coins.splice(i, 1);
+              catches++;
+              const level = 1 + Math.floor(catches / 4);
+              scoreEl.textContent = `Caught: ${catches} / ${TARGET_CATCHES}`;
+              speedEl.textContent = `Level ${level}`;
+              AudioEngine.coin(catches * 24);
+
+              if (catches >= TARGET_CATCHES) {
+                finished = true;
+                completeGame('catcher', `You caught all ${TARGET_CATCHES} golden Peso emblems to win ${REWARD_TEXT}!`);
+              }
+              continue;
+            }
+
+            if (c.y - c.r > canvas.height) {
+              coins.splice(i, 1);
+            }
+          }
+
+          // Draw golden vault tray
+          const trayGrad = ctx.createLinearGradient(trayX - trayW / 2, trayY, trayX + trayW / 2, trayY + trayH);
+          trayGrad.addColorStop(0, '#F2D272');
+          trayGrad.addColorStop(1, '#10B981');
+          ctx.fillStyle = trayGrad;
+          ctx.beginPath();
+          ctx.roundRect(trayX - trayW / 2, trayY, trayW, trayH, 9);
+          ctx.fill();
+
+          rafId = requestAnimationFrame(loop);
+        }
+
+        rafId = requestAnimationFrame(loop);
+
+        return () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          canvas.removeEventListener('pointermove', onPointerMove);
+          canvas.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('keydown', onKeyDown);
+          window.removeEventListener('keyup', onKeyUp);
+        };
+      }
+
+      /* ---------------- GAME E: TAP-TO-UNLOCK ---------------- */
+      function mountTapGame() {
+        const REQUIRED_TAPS = 25;
+        let taps = 0;
+        let unlocked = false;
+
+        gameArena.innerHTML = `
+          <div class="tap-stage">
+            <div class="tap-meter-wrap">
+              <div class="tap-meter-head">
+                <span id="tap-count-label">Charge: 0 / ${REQUIRED_TAPS}</span>
+                <span id="tap-pct-label">0%</span>
+              </div>
+              <div class="progress-track" style="height:14px;">
+                <div class="progress-fill" id="tap-progress-fill"></div>
+              </div>
+            </div>
+
+            <button class="tap-vault-btn" id="tap-vault-btn" type="button" aria-label="Tap to unlock cash reward">
+              <span class="tap-vault-symbol">₱</span>
+              <span class="tap-vault-label">TAP TO UNLOCK</span>
+            </button>
+
+            <button class="btn-secondary" id="tap-reset-btn" type="button" style="min-height:42px; display:none;">Reset Vault Meter</button>
+          </div>
+        `;
+
+        const btn = document.getElementById('tap-vault-btn');
+        const countLabel = document.getElementById('tap-count-label');
+        const pctLabel = document.getElementById('tap-pct-label');
+        const fill = document.getElementById('tap-progress-fill');
+        const resetBtn = document.getElementById('tap-reset-btn');
+
+        btn.addEventListener('click', (e) => {
+          if (unlocked) return;
+          taps++;
+          const ratio = Math.min(1, taps / REQUIRED_TAPS);
+          const pct = Math.round(ratio * 100);
+
+          countLabel.textContent = `Charge: ${taps} / ${REQUIRED_TAPS}`;
+          pctLabel.textContent = `${pct}%`;
+          fill.style.width = `${pct}%`;
+          AudioEngine.tapProgress(ratio);
+
+          const rect = btn.getBoundingClientRect();
+          Confetti.burst(
+            e.clientX || rect.left + rect.width / 2,
+            e.clientY || rect.top + rect.height / 2,
+            8
+          );
+
+          if (taps >= REQUIRED_TAPS) {
+            unlocked = true;
+            resetBtn.style.display = 'inline-flex';
+            completeGame('tap', `Vault charged to 100%! You unlocked ${REWARD_TEXT}.`);
+          }
+        });
+
+        resetBtn.addEventListener('click', () => {
+          AudioEngine.click();
+          mountTapGame();
+        });
+
+        return () => {};
+      }
+
+      /* ---------------- GAME F: CASH PUZZLE (3x3 Solvable Sliding Puzzle) ---------------- */
+      function mountPuzzleGame() {
+        let board = [];
+        let moves = 0;
+        let solved = false;
+
+        function isSolvable(arr) {
+          const tiles = arr.filter((n) => n !== 0);
+          let inv = 0;
+          for (let i = 0; i < tiles.length; i++) {
+            for (let j = i + 1; j < tiles.length; j++) {
+              if (tiles[i] > tiles[j]) inv++;
+            }
+          }
+          return inv % 2 === 0;
+        }
+
+        function isAlreadySolved(arr) {
+          for (let i = 0; i < 8; i++) {
+            if (arr[i] !== i + 1) return false;
+          }
+          return arr[8] === 0;
+        }
+
+        function generateSolvableBoard() {
+          let arr;
+          do {
+            arr = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+          } while (!isSolvable(arr) || isAlreadySolved(arr));
+          return arr;
+        }
+
+        gameArena.innerHTML = `
+          <div class="puzzle-hud">
+            <span id="puzzle-moves">Moves: 0</span>
+            <span style="color:var(--gold-300);">Goal: 1–8 Order</span>
+          </div>
+          <div class="puzzle-board" id="puzzle-board"></div>
+          <button class="btn-secondary" id="puzzle-shuffle-btn" type="button" style="margin-top:16px; min-height:44px;">Shuffle Tiles</button>
+        `;
+
+        const boardEl = document.getElementById('puzzle-board');
+        const movesEl = document.getElementById('puzzle-moves');
+
+        function renderBoard() {
+          boardEl.innerHTML = '';
+          board.forEach((val, idx) => {
+            const tile = document.createElement('button');
+            tile.type = 'button';
+            if (val === 0) {
+              tile.className = 'puzzle-tile empty';
+              tile.disabled = true;
+              tile.setAttribute('aria-label', 'Empty space');
+            } else {
+              const inPlace = val === idx + 1;
+              tile.className = `puzzle-tile ${inPlace ? 'correct' : ''}`;
+              tile.innerHTML = `
+                <span class="puzzle-tile-main">₱ ${val}</span>
+                <span class="puzzle-tile-sub">CASH</span>
+              `;
+              tile.addEventListener('click', () => handleTileClick(idx));
+            }
+            boardEl.appendChild(tile);
+          });
+        }
+
+        function handleTileClick(idx) {
+          if (solved) return;
+          const emptyIdx = board.indexOf(0);
+          const row = Math.floor(idx / 3);
+          const col = idx % 3;
+          const eRow = Math.floor(emptyIdx / 3);
+          const eCol = emptyIdx % 3;
+
+          const isAdjacent = Math.abs(row - eRow) + Math.abs(col - eCol) === 1;
+          if (!isAdjacent) return;
+
+          [board[idx], board[emptyIdx]] = [board[emptyIdx], board[idx]];
+          moves++;
+          movesEl.textContent = `Moves: ${moves}`;
+          AudioEngine.puzzleSlide();
+          renderBoard();
+
+          if (isAlreadySolved(board)) {
+            solved = true;
+            setTimeout(() => {
+              completeGame('puzzle', `Puzzle aligned in ${moves} moves! You unlocked ${REWARD_TEXT}.`);
+            }, 220);
+          }
+        }
+
+        function initPuzzle() {
+          board = generateSolvableBoard();
+          moves = 0;
+          solved = false;
+          movesEl.textContent = 'Moves: 0';
+          renderBoard();
+        }
+
+        document.getElementById('puzzle-shuffle-btn').addEventListener('click', () => {
+          AudioEngine.click();
+          initPuzzle();
+        });
+
+        initPuzzle();
+        return () => {};
+      }
+
+      /* ---------------- GLOBAL EVENT BINDINGS ---------------- */
+      document.getElementById('brand-home').addEventListener('click', () => {
+        AudioEngine.click();
+        goHome();
+      });
+
+      document.getElementById('brand-home').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          AudioEngine.click();
+          goHome();
+        }
+      });
+
+      document.getElementById('start-playing-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        const nextUnfinished = GAMES.find((g) => !state.completed.includes(g.id)) || GAMES[0];
+        openGame(nextUnfinished.id);
+      });
+
+      document.getElementById('back-home-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        goHome();
+      });
+
+      document.getElementById('next-game-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        openGame(getNextGameId());
+      });
+
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        updateSoundButton();
+        if (state.soundEnabled) AudioEngine.click();
+      });
+
+      // Reward Modal Actions
+      document.getElementById('modal-next-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        openGame(getNextGameId());
+      });
+
+      document.getElementById('modal-replay-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        openGame(activeGameId || GAMES[0].id);
+      });
+
+      document.getElementById('modal-home-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        goHome();
+      });
+
+      // Reset Confirmation Modal
+      document.getElementById('reset-open-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        resetModal.classList.add('open');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        resetModal.classList.remove('open');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        AudioEngine.click();
+        state.completed = [];
+        state.achievements = [];
+        saveState();
+        resetModal.classList.remove('open');
+        renderHome();
+        goHome();
+        showToast('Progress Reset', `All activities reset for ${REWARD_TEXT}.`);
+      });
+
+      // Close modals on backdrop click
+      [rewardModal, resetModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      });
+
+      /* ---------------- INITIALIZE APP ---------------- */
+      updateSoundButton();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
